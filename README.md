@@ -8,6 +8,7 @@ Built for the **QNX Global Hackathon** — targeting:
 
 ## Live Codelab & Verification
 - **Interactive 6-Step Web Codelab (Best Codelab URL):** https://briantrivo.github.io/qnx-port-lz4-codelab/
+- **Public 1080p Demo Video (YouTube):** https://youtu.be/v5UOISwUQqU
 - **Markdown Codelab Tutorial:** `CODELAB.md`
 - **Upstream Attribution (clean overlay, NOT a repository fork):** `UPSTREAM.md` (`https://github.com/lz4/lz4`, `https://github.com/Cyan4973/xxHash`)
 - **Automated Test Suite:** `python -m unittest discover -s tests -v` (`18/18 PASS`)
