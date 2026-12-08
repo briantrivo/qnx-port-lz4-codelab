@@ -1,0 +1,31 @@
+# QNX Neutrino RTOS 8.0 — aarch64le CMake Toolchain (QPi 4 / QEMU aarch64)
+set(CMAKE_SYSTEM_NAME QNX)
+set(CMAKE_SYSTEM_PROCESSOR aarch64le)
+
+if(DEFINED ENV{QNX_HOST})
+  set(QNX_HOST "$ENV{QNX_HOST}")
+else()
+  message(FATAL_ERROR "QNX_HOST not set. Source qnxsdp-env.sh from QNX SDP 8.0 first.")
+endif()
+
+if(DEFINED ENV{QNX_TARGET})
+  set(QNX_TARGET "$ENV{QNX_TARGET}")
+else()
+  message(FATAL_ERROR "QNX_TARGET not set. Source qnxsdp-env.sh from QNX SDP 8.0 first.")
+endif()
+
+set(CMAKE_C_COMPILER "${QNX_HOST}/usr/bin/qcc")
+set(CMAKE_C_COMPILER_TARGET "gcc_ntoaarch64le")
+set(CMAKE_CXX_COMPILER "${QNX_HOST}/usr/bin/q++")
+set(CMAKE_CXX_COMPILER_TARGET "gcc_ntoaarch64le_cxx")
+set(CMAKE_AR "${QNX_HOST}/usr/bin/ntoaarch64-ar" CACHE FILEPATH "QNX Archiver")
+set(CMAKE_RANLIB "${QNX_HOST}/usr/bin/ntoaarch64-ranlib" CACHE FILEPATH "QNX Ranlib")
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_FLAGS_INIT "-Vgcc_ntoaarch64le -D_QNX_SOURCE -O2 -Wall")
+set(CMAKE_CXX_FLAGS_INIT "-Vgcc_ntoaarch64le_cxx -D_QNX_SOURCE -O2 -Wall")
+
+set(CMAKE_FIND_ROOT_PATH "${QNX_TARGET}")
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)

@@ -1,0 +1,30 @@
+From: Brian Tri Vo <trivomanulife@gmail.com>
+Subject: [PATCH 2/2] cmake: add QNX 8.0 cross-compile library rules and disable Linux-only syscalls
+
+Ensures CMake builds cleanly under `CMAKE_SYSTEM_NAME STREQUAL "QNX"` with
+`qcc -Vgcc_ntoaarch64le` or `qcc -Vgcc_ntox86_64`, avoids `-ldl`/`-lrt` split errors
+(already integrated in QNX libc), and applies standard C11 flags.
+
+--- a/build/cmake/CMakeLists.txt
++++ b/build/cmake/CMakeLists.txt
+@@ -64,6 +64,11 @@
+   if(BUILD_SHARED_LIBS)
+     set_target_properties(lz4_shared PROPERTIES
+       SOVERSION "${LZ4_VERSION_MAJOR}"
+       VERSION "${LZ4_VERSION_STRING}"
+     )
+   endif()
++  if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    add_compile_definitions(_QNX_SOURCE QNX_PORT_LZ4=1)
++    set(LZ4_QNX_PLATFORM_LIBS "")
++  endif()
++
+--- a/Makefile.inc
++++ b/Makefile.inc
+@@ -28,2 +28,6 @@
+ CFLAGS ?= -O3
+ LDFLAGS ?=
++ifeq ($(shell uname -s 2>/dev/null),QNX)
++  CFLAGS += -D_QNX_SOURCE -std=c11
++  LDFLAGS := $(filter-out -lrt -ldl,$(LDFLAGS))
++endif
